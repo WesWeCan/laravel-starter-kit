@@ -87,6 +87,7 @@ Never stage files. `git rm` and `git mv` stage, so use plain `rm` and `mv`. Untr
 - **Self-hosted Noto Sans** through `laravel-vite-plugin/fonts` + `@fonts`. The `body` alias owns `--font-body`.
 - **No `shouldRenderJsonWhen`** in bootstrap, since there's no API.
 - **`composer dev` uses `yarn concurrently`, not `@php artisan dev`.** On macOS, `artisan dev` execs `yarn dlx @laravel/multiplex`, and Yarn 1 has no `dlx`. Re-check this each run; moving to Yarn 4 would change the answer.
+- **No `public/favicon.ico`.** Upstream ships a 0-byte one; the browser caches it as "no icon" for the `.test` host and keeps showing nothing after real icons arrive. `app.blade.php` links only icons that exist, versioned by mtime, and falls back to `data:`.
 - **The README is dominus's.** Fix version numbers and commands only when dominus asks.
 
 ## Hand-back
