@@ -8,7 +8,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 // Pages under ./Pages are resolved and mounted by the @inertiajs/vite plugin.
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (title ? `${title} - ${appName}` : appName),
     withApp(app) {
         app.use(ZiggyVue);
     },
